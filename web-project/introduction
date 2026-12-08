@@ -1,0 +1,45 @@
+                    JSP and SERVLET
+ JSP and Servlet are two important technology in the java web development 
+   used to create dynamic web project 
+   
+ 1. What is JSP?
+    jsp (java server page) it is a client side technology used to create 
+    dynamic web pages using html css ,bootstrap, 
+    
+                  <h1>Hello World</h1>
+                <%  
+                   String name = "Alok";
+                                          %>
+                <h2>Welcome <%= name %></h2>
+  
+ 2. What is Servlet?      
+     servlet is a java Class that run on a web server (like apache tomcat,wildfly)
+     it handle client request, preocess bussiness logic, and send request to the client
+     it also handle http request 
+     
+     userBrowser-----------> Webserver(jsp/servlet)
+               ---->request
+               response<---
+               
+                                                 dataacceslogic
+         jsp      |     http   |   servlet     |------>    models                       |
+    present logic | ------>    |  bussinuslogic|<------  models(add,delete,update,serch)|---->  DB
+       frontend   | <--------->|navgaion logic |------>   srvlet data fatch             |<  -----
+         view     |            | controler     | 
+               
+               
+     url(uniform resource locator) = soket+ uri
+     soket = protocol+ip address
+     uri = unioform resource identifire
+     
+     
+     
+               
+        
+        
+        
+        
+        
+        
+        
+        
