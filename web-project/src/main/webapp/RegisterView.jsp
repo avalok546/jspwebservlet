@@ -1,72 +1,68 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Register page</title>
+<title>Register Page</title>
 </head>
 <body>
 
-<%@ include file="header.jsp"%>
+	<%@ include file="header.jsp"%>
 
 	<%
-	String Succ = (String) request.getAttribute("succes");
+	String _succ = (String) request.getAttribute("succ");
+	String _err = (String) request.getAttribute("err");
 	%>
 
 	<div align="center">
 
 		<h1>Registration Form</h1>
 
-		<form action="Registerctrl" method="post">
-			<h2 style="color: green"><%=Succ != null ? Succ : ""%>
-			</h2>
+		<h3 style="color: green">
+			<%=_succ != null ? _succ : ""%>
+		</h3>
 
+		<h3 style="color: red">
+			<%=_err != null ? _err : ""%>
+		</h3>
+
+		<form action="Registerctrl" method="post">
 
 			<table>
 
 				<tr>
 					<th>First Name</th>
-					<td><input type="text" name="firstName" value=""
-						placeholder="enter you first name"></td>
+					<td><input type="text" name="firstName" required></td>
 				</tr>
 
 				<tr>
 					<th>Last Name</th>
-					<td><input type="text" name="lastName" value=""
-						placeholder="enter you last name"></td>
+					<td><input type="text" name="lastName" required></td>
 				</tr>
 
 				<tr>
 					<th>Login</th>
-					<td><input type="email" name="login" value=""
-						placeholder="enter you email"></td>
+					<td><input type="email" name="login" required></td>
 				</tr>
 
 				<tr>
 					<th>Password</th>
-					<td><input type="password" name="password" value=""
-						placeholder="enter you password"></td>
+					<td><input type="password" name="password" required></td>
 				</tr>
 
 				<tr>
 					<th>DOB</th>
-					<td><input type="date" name="dob" value=""></td>
+					<td><input type="date" name="dob" required></td>
 				</tr>
 
-				<tr>
-					<th>Gender</th>
-					<td><select name="gender">
-							<option value="">-----select-----</option>
-							<option value="Male">Male</option>
-							<option value="Female">Female</option>
-							<option value="Other">Other</option>
-					</select></td>
-				</tr>
+
 
 				<tr>
 					<th></th>
-					<td><input type="submit" name="operation" value="save"></td>
+					<td><input type="submit" name="operation" value="save">
+					</td>
 				</tr>
 
 			</table>
@@ -74,6 +70,8 @@
 		</form>
 
 	</div>
-<%@ include file="footer.jsp"%>
+
+	<%@ include file="footer.jsp"%>
+
 </body>
 </html>

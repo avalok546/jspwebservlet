@@ -1,7 +1,5 @@
 package com.rays.model;
 
-
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -11,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.rays.bean.UserBean;
+import com.rays.util.JDBCDataSource;
 
 public class UserModel {
 
@@ -20,15 +19,15 @@ public class UserModel {
 
 		try {
 
-			Class.forName("com.mysql.cj.jdbc.Driver");
-
-			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/db", "root", "root");
+			conn = JDBCDataSource.getConnection();
 
 			conn.setAutoCommit(false);
 
-			PreparedStatement pstmt = conn.prepareStatement("INSERT INTO user VALUES(?, ?, ?, ?, ?, ?)");
+			String sql = "INSERT INTO st_user VALUES(?, ?, ?, ?, ?, ?)";
 
-			pstmt.setInt(1, bean.getId());
+			PreparedStatement pstmt = conn.prepareStatement(sql);
+
+			pstmt.setInt(1, nextpk());
 			pstmt.setString(2, bean.getFirstName());
 			pstmt.setString(3, bean.getLastName());
 			pstmt.setString(4, bean.getLogin());
@@ -38,17 +37,18 @@ public class UserModel {
 			int i = pstmt.executeUpdate();
 
 			conn.commit();
-			System.out.println("record inserted successfully");
+
+			System.out.println("Inserted rows: " + i);
 
 		} catch (Exception e) {
-			conn.rollback();
 			e.printStackTrace();
+			JDBCDataSource.trnRollback(conn);
+
 		} finally {
-			conn.close();
+			JDBCDataSource.closeConnection(conn);
 		}
 
 		return bean.getId();
-
 	}
 
 	public void delete(int id) throws SQLException {
@@ -63,7 +63,7 @@ public class UserModel {
 
 			conn.setAutoCommit(false);
 
-			PreparedStatement pstmt = conn.prepareStatement("DELETE FROM user WHERE ID = ?");
+			PreparedStatement pstmt = conn.prepareStatement("DELETE FROM st_user WHERE ID = ?");
 
 			pstmt.setInt(1, id);
 
@@ -94,7 +94,7 @@ public class UserModel {
 			conn.setAutoCommit(false);
 
 			PreparedStatement pstmt = conn.prepareStatement(
-					"UPDATE user SET FIRSTNAME = ?, LASTNAME = ?, LOGIN = ?, PASSWORD = ?, DOB = ? WHERE ID = ?");
+					"UPDATE st_user SET FIRSTNAME = ?, LASTNAME = ?, LOGIN = ?, PASSWORD = ?, DOB = ? WHERE ID = ?");
 
 			pstmt.setString(1, bean.getFirstName());
 			pstmt.setString(2, bean.getLastName());
@@ -128,7 +128,7 @@ public class UserModel {
 
 			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/db", "root", "root");
 
-			PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM user WHERE ID = ?");
+			PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM st_user WHERE ID = ?");
 
 			pstmt.setInt(1, id);
 
@@ -165,7 +165,7 @@ public class UserModel {
 
 			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/db", "root", "root");
 
-			PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM user WHERE LOGIN = ?");
+			PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM st_user WHERE LOGIN = ?");
 
 			pstmt.setString(1, login);
 
@@ -191,6 +191,26 @@ public class UserModel {
 
 	}
 
+	public int nextpk() {
+		int pk = 0;
+		Connection con = null;
+		try {
+			con = JDBCDataSource.getConnection();
+			PreparedStatement ps = con.prepareStatement("SELECT MAX(ID) FROM st_user");
+			ResultSet rs = ps.executeQuery();
+			while (rs.next()) {
+				pk = rs.getInt(1);
+				System.out.println("max id: " + pk);
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			JDBCDataSource.closeConnection(con);
+		}
+		return pk + 1;
+
+	}
+
 	public UserBean authenticate(String login, String password) throws SQLException {
 
 		UserBean bean = findByLogin(login);
@@ -199,14 +219,14 @@ public class UserModel {
 			return bean;
 		}
 
-		return null;
+		return bean;
 
 	}
 
 	public List<UserBean> search(UserBean bean, int pageNo, int pageSize) throws SQLException {
 		Connection con = null;
 		List<UserBean> list = new ArrayList<UserBean>();
-		StringBuffer sql = new StringBuffer("select * from user where 1=1");
+		StringBuffer sql = new StringBuffer("select * from st_user where 1=1");
 		if (bean != null) {
 			if (bean.getId() > 0) {
 				sql.append("and id = " + bean.getId());
@@ -249,11 +269,10 @@ public class UserModel {
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-			
-			
+
 		}
 		return list;
-		
+
 	}
 
 }

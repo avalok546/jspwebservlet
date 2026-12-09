@@ -1,6 +1,11 @@
 package com.rays.controler;
 
 import java.io.IOException;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+
+import com.rays.bean.UserBean;
+import com.rays.model.UserModel;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -26,10 +31,20 @@ public class Loginctrl extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		System.out.println("this is post method");
+		UserBean bean = new UserBean();
+		UserModel model = new UserModel();
+		SimpleDateFormat date = new SimpleDateFormat("yyyy-mm-dd");
+		
 		String login = request.getParameter("login");
 		String password = request.getParameter("password");
-		
-		if(login.equals("av@gmail.com")&& password.equals("Av@123")) {
+
+		try {
+			bean = model.authenticate(login, password);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		if(login.equals(bean.getLogin())&& password.equals(bean.getPassword())) {
 			System.out.println("login succesfull");
 			request.setAttribute("succes", "login succesfull");
 		}

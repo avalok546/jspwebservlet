@@ -1,6 +1,6 @@
 package com.rays.bean;
 
-import java.sql.Date;
+import java.util.Date;
 
 public class UserBean {
 
@@ -59,10 +59,6 @@ public class UserBean {
 		this.dob = dob;
 	}
 
-	public int getCourseId() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
 
 }
 

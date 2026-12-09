@@ -8,13 +8,13 @@ import java.util.ResourceBundle;
 
 public class JDBCDataSource {
 	public static Connection getConnection() {
-		ResourceBundle rb = ResourceBundle.getBundle("bundle.app");
+		ResourceBundle rb = ResourceBundle.getBundle("com.rays.bundle.app");
 		Connection con = null;
 		try {
 			Class.forName(rb.getString("driver"));
 			con = DriverManager.getConnection(rb.getString("url"), rb.getString("username"), rb.getString("password"));
 
-			System.out.println("connection done");
+			System.out.println("connection done: "+ con.getCatalog());
 
 		} catch (Exception e) {
 			e.printStackTrace();

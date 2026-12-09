@@ -1,6 +1,12 @@
+
 package com.rays.controler;
 
 import java.io.IOException;
+import java.sql.Date;
+import java.text.SimpleDateFormat;
+
+import com.rays.bean.UserBean;
+import com.rays.model.UserModel;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -13,32 +19,48 @@ import jakarta.servlet.http.HttpServletResponse;
 public class Registerctrl extends HttpServlet {
 
 	@Override
-	protected void doGet(HttpServletRequest request, HttpServletResponse resp) throws ServletException, IOException {
-		System.out.println("thios is get mthod");
-		RequestDispatcher rd = request.getRequestDispatcher("RegisterView.jsp");
-		rd.forward(request, resp);
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
 
+		RequestDispatcher rd = request.getRequestDispatcher("RegisterView.jsp");
+
+		rd.forward(request, response);
 	}
 
 	@Override
-	protected void doPost(HttpServletRequest request, HttpServletResponse resp) throws ServletException, IOException {
-		System.out.println("thios is post method");
-		String name = request.getParameter("firstName");
-		String lastname = request.getParameter("lastName");
-		String login = request.getParameter("login");
-		String password = request.getParameter("password");
-		String dob = request.getParameter("dob");
-		String gender = request.getParameter("gender");
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
 
-		System.out.println(name);
-		System.out.println(lastname);
-		System.out.println(login);
-		System.out.println(password);
-		System.out.println(gender);
-		request.setAttribute("succes", "registration succesfully");
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		UserBean bean = new UserBean();
+		UserModel model = new UserModel();
+
+		String fn = request.getParameter("firstName");
+		String ln = request.getParameter("lastName");
+		String login = request.getParameter("login");
+		String pass = request.getParameter("password");
+		String dob = request.getParameter("dob");
+
+		try {
+
+			bean.setFirstName(fn);
+			bean.setLastName(ln);
+			bean.setLogin(login);
+			bean.setPassword(pass);
+			bean.setDob(sdf.parse(dob));
+
+			model.add(bean);
+
+			request.setAttribute("succ", "User registration successfully");
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			request.setAttribute("err", e.getMessage());
+			e.printStackTrace();
+		}
 
 		RequestDispatcher rd = request.getRequestDispatcher("RegisterView.jsp");
-		rd.forward(request, resp);
 
+		rd.forward(request, response);
 	}
 }
